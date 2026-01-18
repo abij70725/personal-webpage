@@ -1,157 +1,251 @@
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-body {
-  background: #0f1115;
-  color: #eaeaea;
   margin: 0;
-  padding: 20px;
-}
-
-.container {
-  max-width: 850px;
-  margin: auto;
-  background: #161a22;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-}
-
-h1 {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.filters {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.total {
-  font-size: 1.1rem;
-  font-weight: bold;
-}
-
-.backup-controls {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-input, select, button {
-  background: #0f1115;
-  border: 1px solid #2a2f3a;
-  color: #fff;
-  padding: 10px;
-  border-radius: 6px;
-}
-
-input::placeholder {
-  color: #aaa;
-}
-
-button {
-  background: #4f7cff;
-  border: none;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-button:hover {
-  background: #3a63e0;
-}
-
-.upload-btn {
-  background: #22c55e;
-  color: #000;
-  padding: 10px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.upload-btn:hover {
-  background: #16a34a;
-}
-
-form {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 25px;
-}
-
-form button {
-  grid-column: span 4;
-}
-
-.chart-container {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
-#expenseList {
-  list-style: none;
   padding: 0;
 }
 
-#expenseList li {
+body {
+  background: #121212;
+  color: #EAEAEA;
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 16px;
+}
+
+/* Title */
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 24px;
+  background: linear-gradient(90deg, #4F7CFF, #22C55E, #A855F7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------------- FILTERS ---------------- */
+.filters {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filters input,
+.filters select {
   padding: 12px;
-  margin-bottom: 8px;
-  background: #0f1115;
-  border-radius: 6px;
-  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  border: none;
+  background: #1E1E2F;
+  color: #EAEAEA;
+  font-size: 1rem;
+  width: 100%;
 }
 
-#expenseList span {
-  color: #ccc;
-  font-size: 0.9rem;
-}
-
-@media (max-width: 600px) {
-  form {
-    grid-template-columns: 1fr;
-  }
-
-  .filters {
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-
+/* ---------------- ADD CATEGORY ---------------- */
 .category-add {
   display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.category-add input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #1E1E2F;
+  color: #EAEAEA;
+}
+
+.category-add button {
+  background: #22C55E;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+}
+
+.category-add button:hover {
+  background: #16A34A;
+}
+
+/* ---------------- ADD EXPENSE FORM ---------------- */
+.form {
+  display: flex;
+  flex-direction: column; /* stack on mobile */
+  gap: 12px;
+  background: #1E1E2F;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.form input,
+.form select,
+.form button {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+}
+
+.form input,
+.form select {
+  background: #2A2F3A;
+  color: #EAEAEA;
+  width: 100%; /* full width on mobile */
+}
+
+.form button {
+  background: #4F7CFF;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%; /* full width on mobile */
+}
+
+.form button:hover {
+  background: #3A63E0;
+}
+
+/* ---------------- BACKUP BUTTONS ---------------- */
+.backup-controls {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   margin-bottom: 20px;
 }
 
-.delete-btn {
-  background: #ef4444;
+.backup-controls button,
+.upload-btn {
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
   border: none;
-  padding: 6px 10px;
-  border-radius: 5px;
   cursor: pointer;
+}
+
+.upload-btn {
+  background: #22C55E;
+  color: #000;
+  text-align: center;
+}
+
+.upload-btn:hover {
+  background: #16A34A;
+}
+
+.backup-controls button {
+  background: #4F7CFF;
   color: #fff;
-  font-size: 0.8rem;
 }
 
-.delete-btn:hover {
-  background: #dc2626;
+.backup-controls button:hover {
+  background: #3A63E0;
 }
 
-body {
-  font-family: 'Inter', system-ui, sans-serif;
+/* ---------------- CHART ---------------- */
+.chart-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 20px;
 }
 
-h1 {
-  font-family: 'Poppins', sans-serif;
-  letter-spacing: 0.5px;
+/* ---------------- EXPENSE LIST ---------------- */
+#expenseList {
+  list-style: none; /* remove bullets */
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expense-item {
+  background: #1E1E2F;
+  padding: 14px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* vertically center delete button */
+  flex-wrap: wrap; /* allow wrapping on mobile */
+  gap: 12px;
+}
+
+.expense-info {
+  font-size: 0.95rem;
+  flex: 1; /* take remaining space */
+  word-break: break-word;
+}
+
+.expense-actions {
+  display: flex;
+  align-items: center; /* center button vertically */
+}
+
+.expense-actions button {
+  background: #EF4444;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.expense-actions button:hover {
+  background: #DC2626;
+}
+
+/* ---------------- DESKTOP LAYOUT ---------------- */
+@media (min-width: 768px) {
+
+  /* Filters row */
+  .filters {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* Category add row */
+  .category-add {
+    gap: 12px;
+  }
+
+  /* Form row */
+  .form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  .form input,
+  .form select {
+    flex: 1 1 160px; /* inputs take same width */
+  }
+
+  .form button {
+    flex: 0 0 120px; /* fixed width button */
+  }
+
+  /* Backup buttons row */
+  .backup-controls {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  /* Expense items row */
+  .expense-item {
+    flex-wrap: nowrap;
+  }
 }

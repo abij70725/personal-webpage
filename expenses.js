@@ -66,7 +66,9 @@ function deleteExpense(id) {
   render();
 }
 
-/* Render */
+/* =======================
+   RENDER (FIXED VERSION)
+   ======================= */
 function render() {
   list.innerHTML = "";
   let total = 0;
@@ -76,16 +78,29 @@ function render() {
     !selectedMonth || e.date.startsWith(selectedMonth)
   );
 
+  if (filtered.length === 0) {
+    list.innerHTML = `<p style="opacity:0.6;">No expenses found</p>`;
+    totalAmount.textContent = "0";
+    drawPieChart([]);
+    return;
+  }
+
   filtered.forEach(e => {
     total += e.amount;
+
     const li = document.createElement("li");
+    li.className = "expense-item"; // ✅ REQUIRED FOR CSS
+
     li.innerHTML = `
-      <span>${e.date} • ${e.category} • ${e.description || "—"}</span>
-      <div>
-        <strong>₹${e.amount}</strong>
-        <button class="delete-btn" onclick="deleteExpense(${e.id})">✖</button>
+      <div class="expense-info">
+        <strong>₹${e.amount}</strong> – ${e.category}<br>
+        ${e.date}${e.description ? " • " + e.description : ""}
+      </div>
+      <div class="expense-actions">
+        <button onclick="deleteExpense(${e.id})">Delete</button>
       </div>
     `;
+
     list.appendChild(li);
   });
 
