@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+  <h1>💰 Woft Expense Tracker</h1>
+
+  <!-- Filters -->
+  <div class="filters">
+    <input type="month" id="monthFilter">
+    <div class="total">Total: ₹<span id="totalAmount">0</span></div>
+  </div>
+
+  <!-- Backup -->
+  <div class="backup-controls">
+    <button id="downloadData">⬇ Download Backup</button>
+    <label class="upload-btn">
+      ⬆ Upload Backup
+      <input type="file" id="uploadData" accept=".json" hidden>
+    </label>
+  </div>
+
+  <!-- Add Category -->
+  <div class="category-add">
+    <input type="text" id="newCategory" placeholder="New category">
+    <button id="addCategoryBtn">Add Category</button>
+  </div>
+
+  <!-- Add Expense -->
+  <form id="expenseForm">
+    <input type="number" id="amount" placeholder="Amount" required>
+    <select id="category"></select>
+    <input type="date" id="date" required>
+    <input type="text" id="description" placeholder="Description (optional)">
+    <button type="submit">Add Expense</button>
+  </form>
+
+  <!-- Chart -->
+  <div class="chart-container">
+    <canvas id="chart" width="400" height="220"></canvas>
+  </div>
+
+  <!-- List -->
+  <ul id="expenseList"></ul>
+</div>
+
+<script src="expenses.js"></script>
+</body>
+</html>
